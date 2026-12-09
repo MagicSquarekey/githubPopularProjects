@@ -1,14 +1,17 @@
 /**
- * LLM relevance filter for AI news.
+ * Model relevance filter for AI news.
  *
- * The feed intentionally keeps only large-language-model news. General AI
- * industry stories (data centres, cooling, chip fabs, funding roundups) are
- * dropped unless they also mention a concrete LLM term.
+ * The feed keeps anything that is about a model — LLMs, image/video
+ * generation models, world models, embeddings, agents, etc. It drops
+ * general AI infrastructure (data centres, cooling, chip fabs) and pure
+ * business/finance stories (acquisitions, funding, stocks).
  *
  * Rules:
- *   - a "strong" LLM term (model names, LLM jargon) always keeps the item;
- *   - a "weak" term (e.g. "AI model", "chatbot") keeps it only when the item
- *     has no infrastructure negative term;
+ *   - infrastructure or business words in the headline are a hard veto;
+ *   - a strong model term (model names, model jargon, generation models)
+ *     keeps the item;
+ *   - a weak term (e.g. "AI assistant", "copilot") keeps it only when no
+ *     negative term is present;
  *   - everything else is filtered out.
  */
 
@@ -61,11 +64,20 @@ const STRONG_TERMS: RegExp[] = [
   /llmops/i,
   /model context protocol/i,
   /mcp server/i,
+  // Model-related beyond text: image/video/world models and diffusion.
+  /image generation|image model|image generator|text[- ]to[- ]image/i,
+  /图像生成|图像模型|文生图|绘图|绘画/i,
+  /video generation|video model|text[- ]to[- ]video|视频生成/i,
+  /diffusion model|stable diffusion/i,
+  /扩散模型/i,
+  /world model|世界模型/i,
+  /3d generation|3d model/i,
+  /ai models?/i,
+  /人工智能模型|AI模型/i,
   /大模型|大语言模型|语言模型|智能体|提示词|微调|推理模型|多模态|生成式|上下文窗口|词元|幻觉|对齐|开源模型|模型发布|模型训练|对话模型|聊天机器人|千问|通义|文心|豆包|混元|智谱|月之暗面|克劳德|人择/i,
 ];
 
 const WEAK_TERMS: RegExp[] = [
-  /ai models?/i,
   /generative ai/i,
   /\bgen ?ai\b/i,
   /\bcopilot\b/i,
@@ -82,13 +94,6 @@ const HARD_NEGATIVE: RegExp[] = [
   /半导体|晶圆|芯片制造|晶圆厂/i,
   /\bchip(s)?\b/i,
   /\bfab\b/i,
-  // Non-LLM model domains: image/video generators, AI science, edge AI.
-  /image generation|image model|image generator|text[- ]to[- ]image/i,
-  /图像生成|图像模型|文生图|绘图|绘画/i,
-  /video generation|text[- ]to[- ]video|视频生成/i,
-  /drug discovery|抗衰老|药物发现|蛋白质折叠/i,
-  /edge ai|边缘计算|edge computing/i,
-  /world model|世界模型/i,
 ];
 
 const SOFT_NEGATIVE: RegExp[] = [
@@ -96,13 +101,13 @@ const SOFT_NEGATIVE: RegExp[] = [
   /\b(raises?|raised|funding|valuation|acquisition|acquires?)\b/i,
 ];
 
-export function isLlmRelated(title: string, summary?: string | null): boolean {
+export function isModelRelated(title: string, summary?: string | null): boolean {
   const text = `${title} ${summary ?? ""}`.trim();
   if (!text) return false;
 
-  // Non-LLM topics or business/finance framing in the headline are a hard
-  // veto — even if the body mentions a model (e.g. "Nano Banana 3 image
-  // model", "Anthropic IPO stock picks").
+  // Infrastructure or business framing in the headline is a hard veto even
+  // if the body mentions a model ("Samsung's $14.5B AI data-centre cooling
+  // bet", "Anthropic IPO stock picks").
   if (HARD_NEGATIVE.some((re) => re.test(title))) return false;
   if (SOFT_NEGATIVE.some((re) => re.test(title))) return false;
 

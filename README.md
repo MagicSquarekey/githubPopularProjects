@@ -13,7 +13,7 @@
 - **热门榜单** — 今日 / 本周 / 本月新增 Star，官方 Trending 口径，支持 20+ 种语言筛选
 - **高星总榜** — 覆盖全站仓库按总 Star 排序
 - **按功能找项目** — 用中文描述需求（如「自动生成图片」「拖拽排序表格」），自动转英文检索，返回库 / 完整应用 / CLI 等各类项目
-- **AI 资讯** — 聚合 25 个渠道成一条时间线，只保留最近 24 小时且**仅 LLM 相关**，英文标题自动翻译成中文
+- **AI 资讯** — 聚合 25 个渠道成一条时间线，只保留最近 24 小时且**仅模型相关**（LLM / 图像 / 视频等），英文标题自动翻译成中文
 - **搜索** — 关键词、语言、排序（综合推荐 / Fork 最多 / 最近更新）、最低 Star 数
 - **丰富的项目卡片** — 作者、描述、Star、Fork、主语言、话题标签、开源协议、新增 Star 徽标、项目类型、安装命令、维护状态
 - **深色 / 浅色主题**，跟随系统偏好自动切换
@@ -46,11 +46,11 @@
 
 ---
 
-## 📰 AI 资讯（最近 24 小时 · 仅 LLM）
+## 📰 AI 资讯（最近 24 小时 · 仅模型相关）
 
 「AI 资讯」标签页把所有渠道合并成**一条时间线**，按发布时间倒序（最新的在最上面），只保留最近 24 小时的内容。英文标题会**自动翻译成中文**（原文以小字附在下方）。
 
-只保留 **LLM / 大模型相关**内容：命中模型名称（GPT、Claude、Gemini、Llama、Qwen、DeepSeek…）或 LLM 术语（大模型、语言模型、智能体、RAG、提示词、微调、上下文窗口…）的才显示；纯 AI 基建/商业新闻（数据中心、冷却、芯片制造、融资收购等）会被自动过滤。
+只保留**和模型相关**的内容：LLM / 大模型（GPT、Claude、Gemini、Llama、Qwen、DeepSeek、智能体、RAG、提示词、微调…）、图像生成模型（文生图、扩散模型…）、视频生成、世界模型等。纯 AI 基建/商业新闻（数据中心、冷却、芯片制造、融资收购等）会被自动过滤。
 
 | 分类 | 渠道 |
 |------|------|
@@ -316,7 +316,7 @@ Built with **Next.js 15 + TypeScript + Tailwind CSS**. Runs anywhere Node or Doc
 - **Trending lists** — stars gained today / this week / this month (official Trending scope), filterable by 20+ languages
 - **All-time top** — every GitHub repo ranked by total stars
 - **Find projects by need** — describe what you need in Chinese or English; queries are translated and expanded automatically, returning libraries, apps, CLIs and more
-- **AI news** — aggregates 25 key-free sources into one newest-first timeline (last 24 hours only), with automatic Chinese translation of English headlines
+- **AI news** — aggregates 25 key-free sources into one newest-first timeline (last 24 hours, model-related only: LLMs, image/video generation, etc.), with automatic Chinese translation of English headlines
 - **Search** — keyword, language, sort (best match / forks / recently updated), minimum stars
 - **Rich project cards** — owner, description, stars, forks, language, topics, license, stars-gained badge, project kind, install command, maintenance status
 - **Dark / light theme** with system-preference detection

@@ -1,6 +1,6 @@
 import * as cheerio from "cheerio";
 import { cacheGet, cacheSet } from "./cache";
-import { isLlmRelated } from "./llm-filter";
+import { isModelRelated } from "./model-filter";
 import { NEWS_SOURCES, type NewsSource } from "./news-sources";
 import { checkOutboundUrl } from "./ssrf";
 import { addChineseTitles } from "./translate";
@@ -277,7 +277,7 @@ export async function fetchAiNews(force = false): Promise<NewsResult> {
           Number.isFinite(t) &&
           t >= since &&
           t <= now + 60_000 &&
-          isLlmRelated(item.title, item.summary)
+          isModelRelated(item.title, item.summary)
         );
       });
     })
