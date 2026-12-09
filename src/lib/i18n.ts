@@ -18,6 +18,28 @@ export const messages = {
   modeTrending: ["热门榜单", "Trending"],
   modeSearch: ["搜索", "Search"],
   modeFind: ["找项目", "Find projects"],
+  modeNews: ["AI 资讯", "AI News"],
+
+  // AI news
+  newsTitle: ["最近 24 小时的 AI 资讯", "AI news from the last 24 hours"],
+  newsRefresh: ["刷新", "Refresh"],
+  newsUpdated: ["更新于 {time}", "Updated {time}"],
+  newsEmpty: [
+    "最近 24 小时没有获取到资讯，稍后再试。",
+    "No news found in the last 24 hours. Try again later.",
+  ],
+  newsFetching: ["正在从各渠道获取资讯…", "Fetching news from all sources…"],
+  newsAll: ["全部", "All"],
+  newsMedia: ["科技媒体", "Tech media"],
+  newsOfficial: ["官方博客", "Official"],
+  newsCommunity: ["社区讨论", "Community"],
+  newsChinese: ["中文资讯", "Chinese"],
+  newsSourcesOk: ["{ok}/{total} 个来源可用", "{ok}/{total} sources available"],
+  newsJustNow: ["刚刚", "just now"],
+  newsMinutesAgo: ["{n} 分钟前", "{n}m ago"],
+  newsHoursAgo: ["{n} 小时前", "{n}h ago"],
+  newsPoints: ["{n} 分", "{n} points"],
+  newsComments: ["{n} 评论", "{n} comments"],
 
   // Find mode
   findPlaceholder: [

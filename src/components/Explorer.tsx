@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ProjectCard } from "@/components/ProjectCard";
 import { SkeletonGrid } from "@/components/Skeleton";
 import { FindProjects } from "@/components/FindProjects";
+import { NewsFeed } from "@/components/NewsFeed";
 import { useLocale } from "@/components/LocaleProvider";
 import { LANGUAGES } from "@/lib/languages";
 import type {
@@ -12,7 +13,7 @@ import type {
   TrendingSortKey,
 } from "@/lib/types";
 
-type Mode = "trending" | "search" | "find";
+type Mode = "trending" | "search" | "find" | "news";
 
 const TREND_DIMS: { value: TrendingSortKey; key: "trendDaily" | "trendWeekly" | "trendMonthly" | "trendTop" }[] = [
   { value: "daily", key: "trendDaily" },
@@ -213,6 +214,9 @@ export function Explorer() {
       <button type="button" onClick={() => switchMode("find")} className={tabClass(mode === "find")}>
         {t("modeFind")}
       </button>
+      <button type="button" onClick={() => switchMode("news")} className={tabClass(mode === "news")}>
+        {t("modeNews")}
+      </button>
     </div>
   );
 
@@ -221,6 +225,15 @@ export function Explorer() {
       <div>
         {tabs}
         <FindProjects />
+      </div>
+    );
+  }
+
+  if (mode === "news") {
+    return (
+      <div>
+        {tabs}
+        <NewsFeed />
       </div>
     );
   }

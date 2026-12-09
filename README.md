@@ -13,6 +13,7 @@
 - **热门榜单** — 今日 / 本周 / 本月新增 Star，官方 Trending 口径，支持 20+ 种语言筛选
 - **高星总榜** — 覆盖全站仓库按总 Star 排序
 - **按功能找项目** — 用中文描述需求（如「自动生成图片」「拖拽排序表格」），自动转英文检索，返回库 / 完整应用 / CLI 等各类项目
+- **AI 资讯** — 聚合 13 个渠道（科技媒体 / 官方博客 / 社区 / 中文），只保留最近 24 小时
 - **搜索** — 关键词、语言、排序（综合推荐 / Fork 最多 / 最近更新）、最低 Star 数
 - **丰富的项目卡片** — 作者、描述、Star、Fork、主语言、话题标签、开源协议、新增 Star 徽标、项目类型、安装命令、维护状态
 - **深色 / 浅色主题**，跟随系统偏好自动切换
@@ -42,6 +43,30 @@
 6. **卡片增强**：库显示安装命令（从 package.json 校验真实包名）、自托管应用显示部署提示、所有项目显示维护状态
 
 > 💡 **建议配置 `GITHUB_TOKEN`**：匿名搜索限额为 10 次/分钟，配置后提升到 30 次/分钟，按功能搜索体验会稳定很多。见下方配置说明。
+
+---
+
+## 📰 AI 资讯（最近 24 小时）
+
+「AI 资讯」标签页会从以下渠道并行抓取，**只保留最近 24 小时**的内容：
+
+| 分组 | 渠道 |
+|------|------|
+| 科技媒体 | Google News、TechCrunch、The Verge、The Decoder、MarkTechPost、MIT Technology Review |
+| 官方博客 | OpenAI、Google AI、Hugging Face |
+| 社区讨论 | Hacker News（AI / LLM 两个查询）、Simon Willison |
+| 中文资讯 | 量子位 |
+
+处理逻辑：
+
+1. **并行抓取**：13 个源同时请求，单个源失败只影响它自己（页面显示"N/13 个来源可用"）
+2. **24 小时过滤**：按各源发布时间筛选，超过 24 小时的一律丢弃
+3. **去重**：按标题和链接归一化去重（同一新闻常同时出现在 Google News 和原始站点）
+4. **排序**：按发布时间倒序，最多 80 条；每个源最多 12 条，避免单一来源刷屏
+5. **缓存**：服务端缓存 10 分钟；点「刷新」可强制重新抓取
+6. **无需 API Key**：全部使用公开 RSS / JSON 接口
+
+> 想增删渠道：编辑 `src/lib/news-sources.ts`。RSS/Atom 源直接加 `url`，Hacker News 加 `query`，Reddit 加 `subreddit` 即可。
 
 ---
 
@@ -220,9 +245,11 @@ src/
       trending/route.ts GET /api/trending?sort=&language=&page=
       search/route.ts   GET /api/search?q=&language=&sort=&minStars=&page=
       components/route.ts GET /api/components?need=&kind=&language=&minStars=
+      news/route.ts     GET /api/news?fresh=1（AI 资讯，24 小时）
   components/
     Explorer.tsx        模式标签、榜单筛选、搜索表单、结果网格
     FindProjects.tsx    按功能找项目（需求输入、类型筛选、结果）
+    NewsFeed.tsx        AI 资讯流（分组筛选、刷新、时间线）
     ProjectCard.tsx     单个仓库卡片（含类型/安装命令/维护状态）
     Skeleton.tsx        加载骨架屏
     ThemeProvider.tsx   深色/浅色主题上下文
@@ -234,6 +261,8 @@ src/
     function-dictionary.ts 中英功能词典（需求 → 英文检索词）
     function-search.ts  按功能检索：多查询合并、过滤、相关性排序
     repo-kind.ts        项目类型识别、安装/部署提示、维护状态
+    news-sources.ts     AI 资讯渠道清单（RSS / HN / Reddit）
+    news.ts             AI 资讯抓取、24h 过滤、去重、缓存
     ssrf.ts             出站请求防护（拦截内网/环回等私有地址）
     cache.ts            内存 TTL 缓存
     languages.ts        语言列表 + GitHub Linguist 语言配色
@@ -285,6 +314,7 @@ Built with **Next.js 15 + TypeScript + Tailwind CSS**. Runs anywhere Node or Doc
 - **Trending lists** — stars gained today / this week / this month (official Trending scope), filterable by 20+ languages
 - **All-time top** — every GitHub repo ranked by total stars
 - **Find projects by need** — describe what you need in Chinese or English; queries are translated and expanded automatically, returning libraries, apps, CLIs and more
+- **AI news** — aggregates 13 sources (tech media, official blogs, community, Chinese) and keeps only the last 24 hours
 - **Search** — keyword, language, sort (best match / forks / recently updated), minimum stars
 - **Rich project cards** — owner, description, stars, forks, language, topics, license, stars-gained badge, project kind, install command, maintenance status
 - **Dark / light theme** with system-preference detection
