@@ -21,7 +21,8 @@ export const messages = {
   modeNews: ["AI 资讯", "AI News"],
 
   // AI news
-  newsTitle: ["最近 24 小时的 AI 资讯", "AI news from the last 24 hours"],
+  newsTitle: ["最近 24 小时的 LLM 资讯", "LLM news from the last 24 hours"],
+  newsLlmOnly: ["仅显示大模型 / LLM 相关", "LLM-related only"],
   newsRefresh: ["刷新", "Refresh"],
   newsUpdated: ["更新于 {time}", "Updated {time}"],
   newsEmpty: [

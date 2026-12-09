@@ -87,7 +87,7 @@ export function NewsFeed() {
               ? `${t("newsSourcesOk", { ok: okSources, total: totalSources })} · ${t(
                   "newsUpdated",
                   { time: timeAgo(data.fetchedAt) }
-                )}`
+                )} · ${t("newsLlmOnly")}`
               : t("newsFetching")}
           </p>
         </div>

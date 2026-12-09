@@ -1,5 +1,6 @@
 import * as cheerio from "cheerio";
 import { cacheGet, cacheSet } from "./cache";
+import { isLlmRelated } from "./llm-filter";
 import { NEWS_SOURCES, type NewsSource } from "./news-sources";
 import { checkOutboundUrl } from "./ssrf";
 import { addChineseTitles } from "./translate";
@@ -272,7 +273,12 @@ export async function fetchAiNews(force = false): Promise<NewsResult> {
       }
       return items.filter((item) => {
         const t = Date.parse(item.publishedAt);
-        return Number.isFinite(t) && t >= since && t <= now + 60_000;
+        return (
+          Number.isFinite(t) &&
+          t >= since &&
+          t <= now + 60_000 &&
+          isLlmRelated(item.title, item.summary)
+        );
       });
     })
   );
