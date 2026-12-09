@@ -48,25 +48,25 @@
 
 ## 📰 AI 资讯（最近 24 小时）
 
-「AI 资讯」标签页会从以下渠道并行抓取，**只保留最近 24 小时**的内容：
+「AI 资讯」标签页把所有渠道合并成**一条时间线**，按发布时间倒序（最新的在最上面），只保留最近 24 小时的内容。英文标题会**自动翻译成中文**（原文以小字附在下方）。
 
-| 分组 | 渠道 |
+| 分类 | 渠道 |
 |------|------|
-| 科技媒体 | Google News、TechCrunch、The Verge、The Decoder、MarkTechPost、MIT Technology Review |
-| 官方博客 | OpenAI、Google AI、Hugging Face |
-| 社区讨论 | Hacker News（AI / LLM 两个查询）、Simon Willison |
-| 中文资讯 | 量子位 |
+| 科技媒体 | Google News、TechCrunch、The Verge、The Decoder、MarkTechPost、MIT Technology Review、Wired AI、ZDNet AI、SiliconANGLE AI、Analytics India Magazine、The Gradient |
+| 官方博客 | OpenAI、Google AI、Hugging Face、GitHub Blog |
+| 社区 / 观点 | Hacker News（AI / LLM）、Simon Willison、Import AI、Interconnects、One Useful Thing、Latent Space |
+| 中文资讯 | 量子位、钛媒体、InfoQ 中文 |
 
 处理逻辑：
 
-1. **并行抓取**：13 个源同时请求，单个源失败只影响它自己（页面显示"N/13 个来源可用"）
+1. **并行抓取**：25 个源同时请求，单个源失败只影响它自己（页面显示"N/25 个来源可用"）
 2. **24 小时过滤**：按各源发布时间筛选，超过 24 小时的一律丢弃
 3. **去重**：按标题和链接归一化去重（同一新闻常同时出现在 Google News 和原始站点）
-4. **排序**：按发布时间倒序，最多 80 条；每个源最多 12 条，避免单一来源刷屏
-5. **缓存**：服务端缓存 10 分钟；点「刷新」可强制重新抓取
-6. **无需 API Key**：全部使用公开 RSS / JSON 接口
+4. **排序**：合并后按发布时间倒序，最新的置顶；最多 80 条，每个源最多 12 条
+5. **标题翻译**：非中文标题自动翻译成中文（Google 翻译公开接口，无需 Key），译文缓存 7 天，只翻译新出现的标题
+6. **缓存**：服务端缓存 10 分钟；点「刷新」可强制重新抓取
 
-> 想增删渠道：编辑 `src/lib/news-sources.ts`。RSS/Atom 源直接加 `url`，Hacker News 加 `query`，Reddit 加 `subreddit` 即可。
+> 想增删渠道：编辑 `src/lib/news-sources.ts`。RSS/Atom 源直接加 `url`，Hacker News 加 `query` 即可。
 
 ---
 
@@ -314,7 +314,7 @@ Built with **Next.js 15 + TypeScript + Tailwind CSS**. Runs anywhere Node or Doc
 - **Trending lists** — stars gained today / this week / this month (official Trending scope), filterable by 20+ languages
 - **All-time top** — every GitHub repo ranked by total stars
 - **Find projects by need** — describe what you need in Chinese or English; queries are translated and expanded automatically, returning libraries, apps, CLIs and more
-- **AI news** — aggregates 13 sources (tech media, official blogs, community, Chinese) and keeps only the last 24 hours
+- **AI news** — aggregates 25 key-free sources into one newest-first timeline (last 24 hours only), with automatic Chinese translation of English headlines
 - **Search** — keyword, language, sort (best match / forks / recently updated), minimum stars
 - **Rich project cards** — owner, description, stars, forks, language, topics, license, stars-gained badge, project kind, install command, maintenance status
 - **Dark / light theme** with system-preference detection

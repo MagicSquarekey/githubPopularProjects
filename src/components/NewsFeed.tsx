@@ -2,11 +2,11 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useLocale } from "@/components/LocaleProvider";
-import type { MessageKey } from "@/lib/i18n";
 
 type NewsItem = {
   id: string;
   title: string;
+  titleZh?: string | null;
   url: string;
   summary: string | null;
   sourceId: string;
@@ -32,20 +32,11 @@ type NewsResponse = {
   fetchedAt: string;
 };
 
-const GROUP_KEYS: { value: string; key: MessageKey }[] = [
-  { value: "all", key: "newsAll" },
-  { value: "media", key: "newsMedia" },
-  { value: "official", key: "newsOfficial" },
-  { value: "community", key: "newsCommunity" },
-  { value: "chinese", key: "newsChinese" },
-];
-
 export function NewsFeed() {
   const { t, locale } = useLocale();
   const [data, setData] = useState<NewsResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [group, setGroup] = useState("all");
 
   const load = useCallback(async (fresh = false) => {
     setLoading(true);
@@ -80,9 +71,7 @@ export function NewsFeed() {
     return t("newsHoursAgo", { n: hours });
   };
 
-  const items = (data?.items ?? []).filter(
-    (item) => group === "all" || item.group === group
-  );
+  const items = data?.items ?? [];
   const okSources = (data?.sources ?? []).filter((s) => s.ok).length;
   const totalSources = data?.sources.length ?? 0;
 
@@ -110,23 +99,6 @@ export function NewsFeed() {
         >
           {t("newsRefresh")}
         </button>
-      </div>
-
-      <div className="mb-4 flex flex-wrap items-center gap-1 rounded-lg border border-gray-200 bg-white p-1 dark:border-gray-800 dark:bg-gray-900">
-        {GROUP_KEYS.map((g) => (
-          <button
-            key={g.value}
-            type="button"
-            onClick={() => setGroup(g.value)}
-            className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
-              group === g.value
-                ? "bg-blue-600 text-white"
-                : "text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800"
-            }`}
-          >
-            {t(g.key)}
-          </button>
-        ))}
       </div>
 
       {loading ? (
@@ -168,6 +140,11 @@ export function NewsFeed() {
                 <span className="rounded-md bg-gray-100 px-2 py-0.5 font-medium text-gray-700 dark:bg-gray-800 dark:text-gray-300">
                   {item.sourceName}
                 </span>
+                {item.titleZh && (
+                  <span className="rounded bg-blue-50 px-1.5 py-0.5 font-medium text-blue-600 dark:bg-blue-950/50 dark:text-blue-300">
+                    {t("newsTranslatedBadge")}
+                  </span>
+                )}
                 <span>{timeAgo(item.publishedAt)}</span>
                 {item.score != null && (
                   <span>{t("newsPoints", { n: item.score })}</span>
@@ -182,8 +159,13 @@ export function NewsFeed() {
                 rel="noopener noreferrer"
                 className="block text-sm font-semibold leading-snug text-gray-900 hover:text-blue-600 dark:text-gray-100 dark:hover:text-blue-400"
               >
-                {item.title}
+                {item.titleZh || item.title}
               </a>
+              {item.titleZh && (
+                <p className="mt-1 text-xs leading-relaxed text-gray-400 dark:text-gray-500">
+                  {item.title}
+                </p>
+              )}
               {item.summary && (
                 <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-gray-600 dark:text-gray-400">
                   {item.summary}

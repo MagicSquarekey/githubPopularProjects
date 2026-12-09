@@ -2,10 +2,13 @@ import * as cheerio from "cheerio";
 import { cacheGet, cacheSet } from "./cache";
 import { NEWS_SOURCES, type NewsSource } from "./news-sources";
 import { checkOutboundUrl } from "./ssrf";
+import { addChineseTitles } from "./translate";
 
 export type NewsItem = {
   id: string;
   title: string;
+  /** Chinese translation of the title (null when the title is already Chinese). */
+  titleZh?: string | null;
   url: string;
   summary: string | null;
   sourceId: string;
@@ -313,8 +316,14 @@ export async function fetchAiNews(force = false): Promise<NewsResult> {
   });
 
   merged.sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+  const items = merged.slice(0, MAX_ITEMS);
+
+  // Translate non-Chinese headlines before caching so every response is
+  // ready to read in Chinese. Failures leave the original title intact.
+  await addChineseTitles(items);
+
   const result: NewsResult = {
-    items: merged.slice(0, MAX_ITEMS),
+    items,
     sources: statuses,
     fetchedAt: new Date(now).toISOString(),
   };
