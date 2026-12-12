@@ -30,3 +30,6 @@ next-env.d.ts
 # editor / tooling
 .zcode
 .mimosa
+
+# local translation cache (generated at runtime)
+.data
