@@ -1,7 +1,16 @@
 @import "tailwindcss";
 
+/* Tailwind v4 defaults the `dark:` variant to prefers-color-scheme.
+   The theme toggle works by toggling `.dark` on <html>, so opt into
+   class-based dark mode explicitly. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
 }
 
 html,
